@@ -1,1 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Team | Worcester County Counselling</title>
 
+<!--
+  STANDALONE PREVIEW - nothing here touches the live site.
+  Theme values live in the :root block below. If the real site uses different
+  colors or fonts, change them there and the whole page updates.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* ---- THEME TOKENS: edit these to match the site ---- */
+    --bg:        #f7f9fa;
+    --surface:   #ffffff;
+    --ink:       #1d2b36;
+    --heading:   #12384a;
+    --accent:    #1f6f8b;
+    --accent-dk: #164f64;
+    --muted:     #5b6b76;
+    --line:      #dbe3e8;
+    --font-head: "Roboto Slab", Georgia, serif;
+    --font-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius:    14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+  /* ---------- Header ---------- */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1.5rem; flex-wrap: wrap; padding-block: 1.25rem;
+  }
+  .brand {
+    font-family: var(--font-head); font-weight: 700; font-size: 1.5rem;
+    color: var(--heading); text-decoration: none;
+  }
+  .nav { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .nav a {
+    color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem;
+    padding-block: .35rem; border-bottom: 3px solid transparent;
+  }
+  .nav a:hover { color: var(--accent); }
+  .nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--heading); }
+
+  /* ---------- Team listing ---------- */
+  .page-intro { padding-block: 3.5rem 2rem; }
+  h1 {
+    font-family: var(--font-head); font-weight: 700; color: var(--heading);
+    font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; margin: 0 0 .75rem;
+  }
+  .lede { font-size: 1.25rem; margin: 0; color: var(--ink); max-width: 36ch; }
+
+  .team-grid {
+    display: grid; gap: 1.5rem; padding-block: 2rem 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.1rem 1.1rem 1.5rem;
+    display: flex; flex-direction: column;
+  }
+  .photo {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+    border-radius: 10px; background: #e3ecf0;
+  }
+  .card h2 {
+    font-family: var(--font-head); font-weight: 700; font-size: 1.4rem;
+    color: var(--heading); margin: 1.1rem 0 .75rem; line-height: 1.25;
+  }
+  .facts { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .55rem; }
+  .facts li { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; }
+  .facts svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
+  .view-link {
+    margin-top: auto; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .4rem;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .view-link svg { width: 18px; height: 18px; }
+
+  /* ---------- Profile ---------- */
+  .back { display: inline-flex; gap: .5rem; align-items: center; margin-block: 2rem 1.5rem; font-weight: 500; }
+  .back svg { width: 18px; height: 18px; }
+
+  .profile-top {
+    display: grid; gap: 2rem; align-items: start;
+    grid-template-columns: minmax(200px, 300px) 1fr;
+  }
+  .profile-top .photo { aspect-ratio: 1 / 1.05; }
+  .profile-top h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
+  .profile-role { margin: 0 0 1rem; color: var(--muted); }
+  .profile-top .facts { margin-bottom: 1.5rem; }
+
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; padding: .85rem 1.6rem; border-radius: 8px;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--accent-dk); }
+
+  .profile-body { padding-block: 2.5rem 4.5rem; max-width: 72ch; }
+  .profile-body h2 {
+    font-family: var(--font-head); color: var(--heading); font-weight: 700;
+    font-size: 1.6rem; margin: 2rem 0 .5rem;
+  }
+  .profile-body h2:first-child { margin-top: 0; }
+  .profile-body p { margin: 0; }
+
+  .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding-block: 1.5rem; color: var(--muted); font-size: .875rem; }
+
+  /* ---------- View switching (hash routing) ---------- */
+  [data-view] { display: none; }
+  [data-view].active { display: block; }
+
+  @media (max-width: 640px) {
+    .profile-top { grid-template-columns: 1fr; }
+    .profile-top .photo { max-width: 320px; }
+    .nav { gap: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://worcestercountycounseling.com/">Worcester County Counselling</a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://worcestercountycounseling.com/#services">Services</a>
+      <a href="#team" id="nav-team" aria-current="page">Our Team</a>
+      <a href="https://worcestercountycounseling.com/#resources">Resources</a>
+      <a href="https://worcestercountycounseling.com/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== VIEW 1: TEAM LISTING ========== -->
+  <section data-view="team" class="active">
+    <div class="wrap">
+      <div class="page-intro">
+        <h1>Our Team</h1>
+        <p class="lede">Find a clinician who feels like a good fit.</p>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========== VIEW 2: PROFILE ========== -->
+  <section data-view="profile">
+    <div class="wrap" id="profile-root"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    Licensed by the Board of Allied Mental Health and Human Services Professions. HIPAA compliant. Confidential and secure.
+  </div>
+</footer>
+
+<script>
+  /* ------------------------------------------------------------------
+     TEAM DATA
+     Holly's details come from the live site. The other two entries are
+     placeholders: replace names, photos and text with real clinicians.
+     Leave `photo` empty to show a neutral placeholder image.
+     ------------------------------------------------------------------ */
+  const TEAM = [
+    {
+      id: "holly-poirier",
+      name: "Holly Poirier",
+      creds: "CAGS, LMHC",
+      role: "Founder & Licensed Mental Health Counselor",
+      photo: "https://worcestercountycounseling.com/assets/img/team/Mom Headshot.png",
+      audience: "Adults and individuals in recovery",
+      focus: ["Mental health counseling", "Substance use treatment"],
+      about: "I specialize in mental health and substance use treatment, with more than 26 years of experience and advanced graduate studies in counseling psychology.",
+      who: "I work with people facing mental health concerns and substance use, offering compassionate, evidence-based care tailored to each person’s needs and circumstances.",
+      outside: "Add a short note here about interests outside of work."
+    },
+    {
+      id: "clinician-two",
+      name: "Clinician Name",
+      creds: "LICSW",
+      role: "Licensed Independent Clinical Social Worker",
+      photo: "",
+      audience: "Teens and adults (ages 14+)",
+      focus: ["Substance use counseling", "Trauma recovery"],
+      about: "Placeholder: write a short, warm introduction in the first person.",
+      who: "Placeholder: describe who you work with and which concerns you help with.",
+      outside: "Placeholder: a sentence about life outside of work."
+    },
+    {
+      id: "clinician-three",
+      name: "Clinician Name",
+      creds: "LMHC",
+      role: "Licensed Mental Health Counselor",
+      photo: "",
+      audience: "Adults (ages 18+)",
+      focus: ["Anxiety", "Depression"],
+      about: "Placeholder: write a short, warm introduction in the first person.",
+      who: "Placeholder: describe who you work with and which concerns you help with.",
+      outside: "Placeholder: a sentence about life outside of work."
+    }
+  ];
+
+  /* ---------- Icons ---------- */
+  const ICON_PEOPLE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 13.7c2.6.2 4.5 2 4.5 4.8"/></svg>`;
+  const ICON_TAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8l-6.7 6.7a2 2 0 0 1-2.8 0l-7-7a2 2 0 0 1-.6-1.4z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>`;
+  const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`;
+
+  /* Neutral placeholder portrait (inline SVG, no external request) */
+  const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#dfeaef"/><circle cx="200" cy="200" r="72" fill="#a9c2cd"/><path d="M60 500c0-92 62-150 140-150s140 58 140 150z" fill="#a9c2cd"/></svg>`
+  );
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const photoOf = p => p.photo ? encodeURI(p.photo) : PLACEHOLDER;
+  const facts = p => `
+    <ul class="facts">
+      <li>${ICON_PEOPLE}<span>${esc(p.audience)}</span></li>
+      ${p.focus.map(f => `<li>${ICON_TAG}<span>${esc(f)}</span></li>`).join("")}
+    </ul>`;
+
+  /* ---------- Render: team grid ---------- */
+  document.getElementById("team-grid").innerHTML = TEAM.map(p => `
+    <article class="card">
+      <img class="photo" src="${photoOf(p)}" alt="Portrait of ${esc(p.name)}" loading="lazy">
+      <h2>${esc(p.name)}, ${esc(p.creds)}</h2>
+      ${facts(p)}
+      <a class="view-link" href="#profile/${p.id}" aria-label="View profile of ${esc(p.name)}">
+        View Profile ${ICON_ARROW}
+      </a>
+    </article>`).join("");
+
+  /* ---------- Render: profile ---------- */
+  function renderProfile(id) {
+    const p = TEAM.find(x => x.id === id);
+    const root = document.getElementById("profile-root");
+    if (!p) { location.hash = "#team"; return; }
+    document.title = `${p.name}, ${p.creds} | Worcester County Counselling`;
+    root.innerHTML = `
+      <a class="back" href="#team">${ICON_BACK} Back to Our Team</a>
+      <div class="profile-top">
+        <img class="photo" src="${photoOf(p)}" alt="Portrait of ${esc(p.name)}">
+        <div>
+          <h1>${esc(p.name)}, ${esc(p.creds)}</h1>
+          <p class="profile-role">${esc(p.role)}</p>
+          ${facts(p)}
+          <a class="btn" href="https://worcestercountycounseling.com/#contact">Request an Appointment</a>
+        </div>
+      </div>
+      <div class="profile-body">
+        <h2>About me</h2><p>${esc(p.about)}</p>
+        <h2>Who I work with</h2><p>${esc(p.who)}</p>
+        <h2>Outside of work</h2><p>${esc(p.outside)}</p>
+      </div>`;
+  }
+
+  /* ---------- Hash routing: #team or #profile/<id> ---------- */
+  function route() {
+    const [view, id] = location.hash.replace("#", "").split("/");
+    const isProfile = view === "profile";
+    document.querySelectorAll("[data-view]").forEach(el =>
+      el.classList.toggle("active", el.dataset.view === (isProfile ? "profile" : "team")));
+    if (isProfile) renderProfile(id); else document.title = "Our Team | Worcester County Counselling";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+</script>
+</body>
+</html>
